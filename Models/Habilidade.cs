@@ -5,6 +5,8 @@ namespace appManuescrito.Models
     public class Habilidade
     {
         public int Id { get; set;}
+        public DateOnly DataInicial { get; set;}
+        public DateOnly DataDeAtualizacao { get; set;}
         public string Nome{ get; set;} = string.Empty;
         public TipoHabilidade Tipo { get; set;}
         public string NomeDaHabilidade { get; set;} = string.Empty;
