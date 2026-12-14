@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("appManuescrito")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2bf89179b44d6bb07b451691671b1116e29652a1")]
 [assembly: System.Reflection.AssemblyProductAttribute("appManuescrito")]
 [assembly: System.Reflection.AssemblyTitleAttribute("appManuescrito")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
