@@ -25,9 +25,10 @@ namespace appManuescrito.Models
     }
     public enum TipoHabilidade
     {
+        Selos,
         Magia,
         PoderEsperitual,
-        Poder,
+        PoderNormal,
         AtributoFisico
 
     }
