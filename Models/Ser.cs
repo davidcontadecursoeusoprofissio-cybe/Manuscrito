@@ -37,6 +37,8 @@ namespace appManuescrito.Models
         public string Local{get; set;} = string.Empty;
         public string DescricaoDoLocal { get; set; } = string.Empty;
 
+        public string? Imagem { get; set;} = string.Empty;
+
 
     }
 }
