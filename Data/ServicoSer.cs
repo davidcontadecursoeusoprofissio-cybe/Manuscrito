@@ -1,4 +1,4 @@
-using appManuescrito.Models;
+using appManuscrito.Models;
 using appManuscrito.Models;
 using Microsoft.EntityFrameworkCore;
 namespace appManuescrito.Data
