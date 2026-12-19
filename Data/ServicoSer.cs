@@ -1,5 +1,4 @@
-using appManuscrito.Models;
-using appManuscrito.Models;
+using appManuescrito.Models;
 using Microsoft.EntityFrameworkCore;
 namespace appManuescrito.Data
 {
@@ -27,7 +26,7 @@ namespace appManuescrito.Data
         }
         public void Editar(Ser ser)
         {
-            var existente = _context.Seres.Include(s => s.Habilidades).FirstOrDefault(s => s.Id == ser:Id);
+            var existente = _context.Seres.Include(s => s.Habilidades).FirstOrDefault(s => s.Id == ser.Id);
             if (existente != null)
             {
                 _context.Entry(existente).CurrentValues.SetValues(ser);

@@ -28,3 +28,5 @@ C:\Users\CENTE\appManuescrito\obj\Debug\net8.0\refint\appManuescrito.dll
 C:\Users\CENTE\appManuescrito\obj\Debug\net8.0\appManuescrito.pdb
 C:\Users\CENTE\appManuescrito\obj\Debug\net8.0\appManuescrito.genruntimeconfig.cache
 C:\Users\CENTE\appManuescrito\obj\Debug\net8.0\ref\appManuescrito.dll
+C:\Users\CENTE\appManuescrito\obj\Debug\net8.0\appManuescrito.csproj.AssemblyReference.cache
+C:\Users\CENTE\appManuescrito\obj\Debug\net8.0\appManuescrito.sourcelink.json
