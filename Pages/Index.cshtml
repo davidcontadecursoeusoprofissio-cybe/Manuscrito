@@ -1,10 +1,145 @@
-﻿@page
-@model IndexModel
-@{
-    ViewData["Title"] = "Home page";
-}
+﻿
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@page
+@model appManuescrito.Pages.IndexModel
+
+<div class="biblioteca-container">
+
+    <div class="capa-container">
+
+        <div class="capa-livro" id="capaLivro">
+
+            <div class="capa-titulo">
+
+                <span class="ornamento">✦ ❖ ✦</span>
+
+                <h1>MEU IMAGINÁRIO</h1>
+
+                <p>Crônicas de um mundo desconhecido</p>
+
+                <span class="ornamento">✦ ✦ ✦</span>
+
+            </div>
+
+        </div>
+
+        <div class="livro-aberto" id="livroAberto">
+
+            <div class="pagina pagina-esquerda">
+
+                <span class="selo-antigo">✦ MEU UNIVERSO ✦</span>
+
+                <h1>Meu Imaginário</h1>
+
+                <p>
+                    Neste livro estão guardadas as histórias,
+                    criaturas, personagens e mundos que nasceram
+                    da imaginação.
+                </p>
+
+                <hr />
+
+                <h2>Índice do livro</h2>
+
+                <p>
+                    Seres registrados:
+                    <strong>@Model.Seres.Count</strong>
+                </p>
+
+                <div class="decoracao-pagina">❦</div>
+
+                <a asp-page="/Cadastro" class="botao-livro">
+                    ✦ Criar ser
+                </a>
+
+            </div>
+
+            <div class="pagina pagina-direita">
+
+                <h2>Galeria de seres</h2>
+
+                <p class="texto-antigo">
+                    Escolha uma carta para descobrir sua história.
+                </p>
+
+                <div class="cartas-container">
+
+                    @foreach (var ser in Model.Seres)
+                    {
+                        <div class="carta-personagem">
+
+                            <a asp-page="/Detalhes"
+                               asp-route-id="@ser.Id"
+                               data-page-turn
+                               class="carta-link">
+
+                                <div class="carta-moldura">
+
+                                    <span class="carta-numero">
+                                        Nº @ser.Id
+                                    </span>
+
+                                    @if (!string.IsNullOrEmpty(ser.Imagem))
+                                    {
+                                        <img src="@ser.Imagem"
+                                             alt="@ser.Nome" />
+                                    }
+                                    else
+                                    {
+                                        <div class="carta-sem-imagem">
+                                            <span>✦</span>
+                                            <p>Imagem não disponível</p>
+                                        </div>
+                                    }
+
+                                    <div class="carta-nome">
+                                        @ser.Nome
+                                    </div>
+
+                                    <span class="carta-ornamento">❦</span>
+
+                                </div>
+
+                            </a>
+
+                            <form method="post"
+                                  asp-page-handler="Deletar"
+                                  data-page-turn-submit>
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@ser.Id" />
+
+                                <button type="submit"
+                                        class="botao-apagar"
+                                        onclick="return confirm('Deseja realmente apagar este ser?')">
+                                    Apagar carta
+                                </button>
+
+                            </form>
+
+                        </div>
+                    }
+
+                </div>
+
+                @if (!Model.Seres.Any())
+                {
+                    <div class="livro-vazio">
+
+                        <span>❦</span>
+
+                        <h3>Nenhuma história encontrada</h3>
+
+                        <p>Comece criando seu primeiro ser.</p>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>

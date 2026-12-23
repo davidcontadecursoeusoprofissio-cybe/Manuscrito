@@ -1,0 +1,370 @@
+
+
+@page "{id:int}"
+@model appManuescrito.Pages.DetalhesModel
+
+@if (Model.Ser != null)
+{
+    <div class="livro-container detalhes-antigos">
+
+        <div class="livro livro-detalhes">
+
+            <form method="post" enctype="multipart/form-data">
+
+                <input type="hidden" asp-for="Ser.Id" />
+
+                <!-- PÁGINA ESQUERDA -->
+
+                <div class="pagina pagina-esquerda">
+
+                    <h1>@Model.Ser.Nome</h1>
+
+                    <h2>Imagem do ser</h2>
+
+                    @if (!string.IsNullOrEmpty(Model.Ser.Imagem))
+                    {
+                        <div class="retrato-antigo">
+                            <img src="@Model.Ser.Imagem"
+                                 alt="@Model.Ser.Nome" />
+                        </div>
+                    }
+                    else
+                    {
+                        <p>Este ser não possui imagem.</p>
+                    }
+
+                    <label>Alterar imagem</label>
+
+                    <input type="file"
+                           asp-for="NovaImagem"
+                           accept="image/*" />
+
+                    <hr />
+
+                    <h2>Identificação</h2>
+
+                    <label>Nome</label>
+                    <input asp-for="Ser.Nome" required />
+
+                    <label>Tipo de ser</label>
+                    <input asp-for="Ser.TipoDeSer" />
+
+                    <label>Nome dos criadores</label>
+
+                    @for (int i = 0; i < Model.Ser.NomeDoCriador.Count; i++)
+                    {
+                        <input asp-for="Ser.NomeDoCriador[i]" />
+                    }
+
+                    <label>Data de criação</label>
+                    <input asp-for="Ser.DataDeCriacao" type="date" />
+
+                    <p>
+                        <strong>Última atualização:</strong>
+                        @Model.Ser.DataDeUltimaAtualizacaoDaCriacao
+                    </p>
+
+                    <hr />
+
+                    <h2>Características físicas</h2>
+
+                    <label>Idade</label>
+                    <input asp-for="Ser.Idade" type="number" />
+
+                    <label>Altura</label>
+                    <input asp-for="Ser.Altura" type="number" step="any" />
+
+                    <label>Peso</label>
+                    <input asp-for="Ser.Peso" type="number" step="any" />
+
+                    <label>Inteligência</label>
+                    <input asp-for="Ser.Inteligencia" type="number" step="any" />
+
+                    <label>Velocidade</label>
+                    <input asp-for="Ser.Velocidade" type="number" step="any" />
+
+                    <label>Força</label>
+                    <input asp-for="Ser.Forca" type="number" step="any" />
+
+                    <label>Descrição do personagem</label>
+                    <textarea asp-for="Ser.DescricaoDoPersonagem"></textarea>
+
+                </div>
+
+
+                <!-- PÁGINA DIREITA -->
+
+                <div class="pagina pagina-direita">
+
+                    <h1>História e origem</h1>
+
+                    <label>Ano de nascimento</label>
+                    <input asp-for="Ser.AnoDeNascimento" type="number" />
+
+                    <label>Descrição do ano de nascimento</label>
+                    <textarea asp-for="Ser.DescricaoDoAnoDeNascimento"></textarea>
+
+                    <label>Ano de morte</label>
+                    <input asp-for="Ser.AnoDeMorte" type="number" />
+
+                    <label>Descrição do ano de morte</label>
+                    <textarea asp-for="Ser.DescricaoDoAnoDeMorte"></textarea>
+
+                    <label>Local</label>
+                    <input asp-for="Ser.Local" />
+
+                    <label>Descrição do local</label>
+                    <textarea asp-for="Ser.DescricaoDoLocal"></textarea>
+
+                    <hr />
+
+                    <h2>Habilidade geral do ser</h2>
+
+                    <label>Habilidade</label>
+                    <input asp-for="Ser.Habilidade" />
+
+                    <label>Descrição da habilidade</label>
+                    <textarea asp-for="Ser.DescricaoDaHabilidade"></textarea>
+
+                    <hr />
+
+                    <h2>Habilidades cadastradas</h2>
+
+                    <div id="listaHabilidades">
+
+                        @for (int i = 0; i < Model.Ser.Habilidades.Count; i++)
+                        {
+                            <fieldset class="habilidade-item">
+
+                                <input type="hidden"
+                                       asp-for="Ser.Habilidades[i].Id" />
+
+                                <input type="hidden"
+                                       asp-for="Ser.Habilidades[i].SerId" />
+
+                                <h3>Habilidade @(i + 1)</h3>
+
+                                <p>
+                                    <strong>Data inicial:</strong>
+                                    @Model.Ser.Habilidades[i].DataInicial
+                                </p>
+
+                                <p>
+                                    <strong>Última atualização:</strong>
+                                    @Model.Ser.Habilidades[i].DataDeAtualizacao
+                                </p>
+
+                                <label>Nome</label>
+                                <input asp-for="Ser.Habilidades[i].Nome" />
+
+                                <label>Tipo</label>
+                                <select asp-for="Ser.Habilidades[i].Tipo">
+                                    <option value="0">Selos</option>
+                                    <option value="1">Magia</option>
+                                    <option value="2">Poder espiritual</option>
+                                    <option value="3">Poder normal</option>
+                                    <option value="4">Atributo físico</option>
+                                </select>
+
+                                <label>Nome da habilidade</label>
+                                <input asp-for="Ser.Habilidades[i].NomeDaHabilidade" />
+
+                                <label>Descrição</label>
+                                <textarea asp-for="Ser.Habilidades[i].Descricao"></textarea>
+
+                                <label>Dano</label>
+                                <input asp-for="Ser.Habilidades[i].Dano"
+                                       type="number" step="any" />
+
+                                <label>Valor</label>
+                                <input asp-for="Ser.Habilidades[i].Valor"
+                                       type="number" step="any" />
+
+                                <h3>Fraqueza</h3>
+
+                                <label>Fraqueza</label>
+                                <input asp-for="Ser.Habilidades[i].Fraqueza" />
+
+                                <label>Descrição da fraqueza</label>
+                                <textarea asp-for="Ser.Habilidades[i].DescricaoDaFraqueza"></textarea>
+
+                                <h3>Efeito</h3>
+
+                                <label>Onde a habilidade tem efeito</label>
+                                <input asp-for="Ser.Habilidades[i].OndeAHabilidadeTemEfeito" />
+
+                                <label>Descrição do efeito</label>
+                                <textarea asp-for="Ser.Habilidades[i].DescricaoDoEfeitoDaHabilidade"></textarea>
+
+                                <button type="button" class="remover-habilidade">
+                                    Remover habilidade
+                                </button>
+
+                            </fieldset>
+                        }
+
+                    </div>
+
+                    <button type="button" id="adicionarHabilidade">
+                        Adicionar habilidade
+                    </button>
+
+                    <hr />
+
+                    <button type="submit"
+                            asp-page-handler="EditarInformacoes">
+                        Salvar alterações
+                    </button>
+
+                    <a asp-page="/Index">
+                        Voltar ao início
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+}
+else
+{
+    <h1>Ser não encontrado</h1>
+
+    <a asp-page="/Index">Voltar ao início</a>
+}
+
+
+<template id="modeloHabilidade">
+
+    <fieldset class="habilidade-item">
+
+        <input type="hidden"
+               name="Ser.Habilidades[__index__].Id"
+               value="0" />
+
+        <h3>Nova habilidade</h3>
+
+        <label>Data inicial</label>
+        <input type="date"
+               name="Ser.Habilidades[__index__].DataInicial"
+               value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+
+        <label>Nome</label>
+        <input type="text"
+               name="Ser.Habilidades[__index__].Nome" />
+
+        <label>Tipo</label>
+        <select name="Ser.Habilidades[__index__].Tipo">
+            <option value="0">Selos</option>
+            <option value="1">Magia</option>
+            <option value="2">Poder espiritual</option>
+            <option value="3">Poder normal</option>
+            <option value="4">Atributo físico</option>
+        </select>
+
+        <label>Nome da habilidade</label>
+        <input type="text"
+               name="Ser.Habilidades[__index__].NomeDaHabilidade" />
+
+        <label>Descrição</label>
+        <textarea name="Ser.Habilidades[__index__].Descricao"></textarea>
+
+        <label>Dano</label>
+        <input type="number" step="any"
+               name="Ser.Habilidades[__index__].Dano" />
+
+        <label>Valor</label>
+        <input type="number" step="any"
+               name="Ser.Habilidades[__index__].Valor" />
+
+        <label>Fraqueza</label>
+        <input type="text"
+               name="Ser.Habilidades[__index__].Fraqueza" />
+
+        <label>Descrição da fraqueza</label>
+        <textarea name="Ser.Habilidades[__index__].DescricaoDaFraqueza"></textarea>
+
+        <label>Onde a habilidade tem efeito</label>
+        <input type="text"
+               name="Ser.Habilidades[__index__].OndeAHabilidadeTemEfeito" />
+
+        <label>Descrição do efeito</label>
+        <textarea name="Ser.Habilidades[__index__].DescricaoDoEfeitoDaHabilidade"></textarea>
+
+        <button type="button" class="remover-habilidade">
+            Remover habilidade
+        </button>
+
+    </fieldset>
+
+</template>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        const lista = document.getElementById("listaHabilidades");
+
+        const modelo = document.getElementById("modeloHabilidade");
+
+        function reorganizarHabilidades() {
+
+            const habilidades = lista.querySelectorAll(".habilidade-item");
+
+            habilidades.forEach((habilidade, indice) => {
+
+                habilidade.querySelectorAll("input, select, textarea").forEach(campo => {
+
+                    campo.name = campo.name.replace(
+                        /Ser\.Habilidades\[\d+\]/,
+                        "Ser.Habilidades[" + indice + "]"
+                    );
+
+                });
+
+            });
+
+        }
+
+        document.getElementById("adicionarHabilidade").addEventListener("click", () => {
+
+            const indice = lista.querySelectorAll(".habilidade-item").length;
+
+            const novo = modelo.innerHTML.replaceAll("__index__", indice);
+
+            lista.insertAdjacentHTML("beforeend", novo);
+
+        });
+
+        lista.addEventListener("click", evento => {
+
+            if (evento.target.classList.contains("remover-habilidade")) {
+
+                evento.target.closest(".habilidade-item").remove();
+
+                reorganizarHabilidades();
+
+            }
+
+        });
+
+    </script>
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
