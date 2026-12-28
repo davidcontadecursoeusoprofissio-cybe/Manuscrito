@@ -1,22 +1,479 @@
-html {
-  font-size: 14px;
+
+/* =====================================
+   1. PALETA DE CORES
+===================================== */
+
+:root {
+    --fundo: #080a14;
+    --painel: #111629;
+    --painel-claro: #191d35;
+    --roxo: #7136db;
+    --roxo-claro: #a98bff;
+    --azul: #176df2;
+    --azul-claro: #55aaff;
+    --texto: #e8eaff;
+    --texto-secundario: #a8b0ca;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+* {
+    box-sizing: border-box;
 }
 
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 10%, #35116b55, transparent 40%),
+        radial-gradient(ellipse at 85% 80%, #0755b944, transparent 40%),
+        var(--fundo);
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+}
+
+/* =====================================
+   2. LINKS
+===================================== */
+
+a {
+    color: var(--azul-claro);
+    text-decoration: none;
+    transition: .3s;
+}
+
+a:hover {
+    color: var(--roxo-claro);
+}
+
+/* =====================================
+   3. PÁGINAS E CONTAINERS
+===================================== */
+
+.biblioteca-container,
+.livro-container {
+    width: 100%;
+    padding: 40px 20px;
+}
+
+.capa-container,
+.livro-detalhes {
+    width: 100%;
+    max-width: 1350px;
+    margin: auto;
+}
+
+/* =====================================
+   4. CAPA PRINCIPAL
+===================================== */
+
+.capa-livro {
+    min-height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        linear-gradient(120deg, #170d35, #101d40, #241044);
+
+    border: 1px solid #7136db;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 20px #7136db55,
+        0 0 35px #176df233;
+
+    margin-bottom: 30px;
+}
+
+.capa-titulo h1 {
+    color: white;
+    font-size: 40px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px var(--roxo);
+}
+
+.capa-titulo p {
+    color: var(--azul-claro);
+}
+
+/* =====================================
+   5. PÁGINAS DO LIVRO
+===================================== */
+
+.livro-aberto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.pagina {
+    padding: 30px;
+    background: linear-gradient(145deg, #171b32, #0e1427);
+    border: 1px solid #493477;
+    border-radius: 18px;
+
+    box-shadow: 0 0 20px #7136db22;
+}
+
+.pagina h1,
+.pagina h2 {
+    color: var(--roxo-claro);
+}
+
+.pagina h2 {
+    border-bottom: 1px solid #493477;
+    padding-bottom: 10px;
+}
+
+.pagina p {
+    color: var(--texto-secundario);
+    line-height: 1.7;
+}
+
+.pagina hr {
+    border-color: #493477;
+    margin: 25px 0;
+}
+
+/* =====================================
+   6. CARDS DOS PERSONAGENS
+===================================== */
+
+.cartas-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.carta-personagem {
+    text-align: center;
+}
+
+.carta-moldura {
+    padding: 10px;
+    background: linear-gradient(145deg, #191d35, #0b1020);
+    border: 1px solid var(--roxo);
+    border-radius: 16px;
+
+    box-shadow: 0 0 12px #7136db33;
+    transition: .4s;
+}
+
+.carta-moldura:hover {
+    transform: translateY(-9px) scale(1.03);
+    border-color: var(--azul-claro);
+
+    box-shadow:
+        0 0 15px var(--roxo),
+        0 0 30px var(--azul);
+}
+
+.carta-moldura img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.carta-nome {
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+
+    background: linear-gradient(90deg, var(--roxo), var(--azul));
+    color: white;
+    font-weight: bold;
+}
+
+.carta-numero {
+    display: block;
+    padding: 8px;
+    color: var(--azul-claro);
+}
+
+.carta-sem-imagem {
+    height: 230px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: #17152a;
+    border-radius: 10px;
+    color: var(--roxo-claro);
+}
+
+/* =====================================
+   7. BOTÕES
+===================================== */
+
+button,
+.botao-livro {
+    padding: 12px 22px;
+    border: 1px solid #8a61ee;
+    border-radius: 9px;
+
+    background: linear-gradient(100deg, var(--roxo), var(--azul));
+    color: white;
+
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover,
+.botao-livro:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px var(--roxo), 0 0 20px var(--azul);
+    color: white;
+}
+
+.botao-livro {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+.botao-apagar {
+    background: linear-gradient(100deg, #571c64, #a12b67);
+    border-color: #d05aaf;
+}
+
+.botao-apagar:hover {
+    box-shadow: 0 0 18px #c12b9a;
+}
+
+/* =====================================
+   8. FORMULÁRIOS
+===================================== */
+
+label {
+    display: block;
+    color: var(--azul-claro);
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 13px;
+
+    background: #090f20;
+    color: white;
+
+    border: 1px solid #493477;
+    border-radius: 9px;
+
+    outline: none;
+    transition: .3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--azul-claro);
+
+    box-shadow:
+        0 0 8px #176df2aa,
+        0 0 15px #7136db66;
+}
+
+input[type="date"] {
+    color-scheme: dark;
+}
+
+input[type="file"] {
+    cursor: pointer;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+select option {
+    background: var(--painel);
+    color: white;
+}
+
+/* =====================================
+   9. DETALHES DO PERSONAGEM
+===================================== */
+
+.livro-detalhes form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.retrato-antigo {
+    max-width: 350px;
+    margin: 20px auto;
+    padding: 10px;
+
+    background: var(--painel);
+    border: 1px solid var(--roxo);
+    border-radius: 16px;
+
+    box-shadow: 0 0 20px #7136db55;
+}
+
+.retrato-antigo img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* =====================================
+   10. HABILIDADES
+===================================== */
+
+.habilidade-item {
+    padding: 22px;
+    margin: 20px 0;
+
+    background: linear-gradient(145deg, #191d35, #0b1020);
+    border: 1px solid var(--roxo);
+    border-radius: 14px;
+
+    box-shadow: 0 0 12px #7136db22;
+}
+
+.habilidade-item h3 {
+    color: var(--roxo-claro);
+}
+
+.habilidade-item p {
+    color: var(--texto-secundario);
+}
+
+/* =====================================
+   11. CADASTRO
+===================================== */
+
+.folha-form {
+    width: 90%;
+    max-width: 900px;
+
+    margin: 40px auto;
+    padding: 35px;
+
+    background: linear-gradient(145deg, #191d35dd, #0d1427ee);
+    border: 1px solid var(--roxo);
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 20px #7136db33,
+        0 0 30px #176df222;
+
+    backdrop-filter: blur(12px);
+}
+
+.folha-form[hidden] {
+    display: none !important;
+}
+
+.folha-form h1 {
+    color: var(--roxo-claro);
+    text-align: center;
+}
+
+.folha-form h2 {
+    color: var(--azul-claro);
+    border-bottom: 1px solid #493477;
+    padding-bottom: 10px;
+}
+
+.criador {
+    padding: 15px;
+    margin: 15px 0;
+    background: #101426;
+    border: 1px solid #493477;
+    border-radius: 10px;
+}
+
+/* =====================================
+   12. VALIDAÇÃO
+===================================== */
+
+.field-validation-error,
+.validation-summary-errors {
+    color: #ff7b9b;
+}
+
+/* =====================================
+   13. RODAPÉ
+===================================== */
+
+.footer {
+    width: 100%;
+    text-align: center;
+    color: var(--texto-secundario);
+    background: transparent;
+    border-top: 1px solid #493477;
+}
+
+/* =====================================
+   14. ANIMAÇÃO DE ENTRADA
+===================================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pagina,
+.folha-form,
+.capa-livro,
+.carta-moldura {
+    animation: aparecer .6s ease both;
+}
+
+/* =====================================
+   15. RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 850px) {
+    .livro-aberto,
+    .livro-detalhes form {
+        grid-template-columns: 1fr;
+    }
+
+    .capa-titulo h1 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 500px) {
+    .cartas-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .carta-moldura img {
+        height: 160px;
+    }
+
+    .folha-form {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .pagina {
+        padding: 20px;
+    }
+
+    .capa-titulo h1 {
+        font-size: 22px;
+        letter-spacing: 2px;
+    }
 }
