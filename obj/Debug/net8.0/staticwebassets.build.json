@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "9NwJf4J61Xd5tcRwr2IBMdRQ7DXLVaT4I4AlnmUi0OE=",
+  "Hash": "Zxf9IA4t+B6wYEUy1bryqdbSYZw4NM3WXoPvkexqKZU=",
   "Source": "appManuescrito",
   "BasePath": "_content/appManuescrito",
   "Mode": "Default",
@@ -93,12 +93,12 @@
       "OriginalItemSpec": "wwwroot\\favicon.ico"
     },
     {
-      "Identity": "C:\\Users\\CENTE\\appManuescrito\\wwwroot\\imagens\\7c3f35fc-49de-4523-ac62-e2d9ff9341ae.webp",
+      "Identity": "C:\\Users\\CENTE\\appManuescrito\\wwwroot\\imagens\\5d28f603-4e30-44fb-ae37-e1551ec691ca.webp",
       "SourceId": "appManuescrito",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\CENTE\\appManuescrito\\wwwroot\\",
       "BasePath": "_content/appManuescrito",
-      "RelativePath": "imagens/7c3f35fc-49de-4523-ac62-e2d9ff9341ae.webp",
+      "RelativePath": "imagens/5d28f603-4e30-44fb-ae37-e1551ec691ca.webp",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -109,7 +109,7 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\imagens\\7c3f35fc-49de-4523-ac62-e2d9ff9341ae.webp"
+      "OriginalItemSpec": "wwwroot\\imagens\\5d28f603-4e30-44fb-ae37-e1551ec691ca.webp"
     },
     {
       "Identity": "C:\\Users\\CENTE\\appManuescrito\\wwwroot\\js\\site.js",
